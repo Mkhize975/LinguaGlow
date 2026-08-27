@@ -30,24 +30,29 @@ export const ParaphraseTools = () => {
     setParaphrasedText("");
 
     try {
-      const response = await fetch(
-        `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/chat-tutor`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
-          },
-          body: JSON.stringify({
-            messages: [
-              {
-                role: "user",
-                content: `Paraphrase the following text professionally: ${inputText}`,
-              },
-            ],
-          }),
-        }
-      );
+      const CHAT_URL = import.meta.env.VITE_SUPABASE_URL
+        ? `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/chat-tutor`
+        : "/api/chat-tutor";
+
+      const headers: Record<string, string> = {
+        "Content-Type": "application/json",
+      };
+      if (import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY) {
+        headers.Authorization = `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`;
+      }
+
+      const response = await fetch(CHAT_URL, {
+        method: "POST",
+        headers,
+        body: JSON.stringify({
+          messages: [
+            {
+              role: "user",
+              content: `Paraphrase the following text professionally: ${inputText}`,
+            },
+          ],
+        }),
+      });
 
       if (!response.ok || !response.body) {
         throw new Error("Failed to paraphrase");
@@ -112,24 +117,29 @@ export const ParaphraseTools = () => {
     setGeneratedFormula("");
 
     try {
-      const response = await fetch(
-        `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/chat-tutor`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
-          },
-          body: JSON.stringify({
-            messages: [
-              {
-                role: "user",
-                content: `Generate an Excel formula for: ${formulaRequest}. Provide the formula and a brief explanation.`,
-              },
-            ],
-          }),
-        }
-      );
+      const CHAT_URL = import.meta.env.VITE_SUPABASE_URL
+        ? `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/chat-tutor`
+        : "/api/chat-tutor";
+
+      const headers: Record<string, string> = {
+        "Content-Type": "application/json",
+      };
+      if (import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY) {
+        headers.Authorization = `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`;
+      }
+
+      const response = await fetch(CHAT_URL, {
+        method: "POST",
+        headers,
+        body: JSON.stringify({
+          messages: [
+            {
+              role: "user",
+              content: `Generate an Excel formula for: ${formulaRequest}. Provide the formula and a brief explanation.`,
+            },
+          ],
+        }),
+      });
 
       if (!response.ok || !response.body) {
         throw new Error("Failed to generate formula");

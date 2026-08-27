@@ -1,0 +1,10 @@
+{
+  "name": "LinguaGlow",
+  "description": "AI Content Assistant with paraphrasing, Excel formula generator, and voice tutor.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
